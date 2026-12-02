@@ -1,0 +1,114 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://tablero.gd" id="1"]
+[ext_resource type="Script" path="res://plaza.gd" id="2"]
+[ext_resource type="PackedScene" path="res://arte/loseta_piedra.glb" id="3"]
+[ext_resource type="PackedScene" path="res://arte/plataforma_banca.glb" id="4"]
+[ext_resource type="Texture2D" path="res://arte/quebrada_andina.png" id="5"]
+[ext_resource type="PackedScene" path="res://arte/fachada_adobe.glb" id="6"]
+[ext_resource type="PackedScene" path="res://arte/arco_campana.glb" id="7"]
+[ext_resource type="PackedScene" path="res://arte/adoquin.glb" id="8"]
+[ext_resource type="PackedScene" path="res://arte/lateral_ceramica.glb" id="9"]
+[ext_resource type="PackedScene" path="res://arte/lateral_instrumentos.glb" id="10"]
+
+[sub_resource type="Environment" id="Environment_board"]
+background_mode = 3
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.80, 0.87, 1)
+ambient_light_energy = 0.49
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tile"]
+top_radius = 0.94
+bottom_radius = 0.94
+height = 0.22
+radial_segments = 6
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="Material_ficha"]
+albedo_color = Color(0.94, 0.87, 0.7, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ficha"]
+material = SubResource("Material_ficha")
+top_radius = 0.34
+bottom_radius = 0.43
+height = 0.36
+radial_segments = 12
+rings = 0
+
+[node name="Tablero" type="Node3D"]
+script = ExtResource("1")
+tile_mesh = SubResource("CylinderMesh_tile")
+modelo_loseta = ExtResource("3")
+modelo_banca = ExtResource("4")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_board")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-53, -128, 0)
+light_color = Color(1, 0.90, 0.76, 1)
+light_energy = 0.56
+shadow_enabled = true
+shadow_opacity = 0.61
+shadow_normal_bias = 2.4
+directional_shadow_max_distance = 43.0
+
+[node name="Camara" type="Camera3D" parent="."]
+position = Vector3(0, 20, 14.9)
+current = true
+fov = 27.0
+
+[node name="Plaza" type="Node3D" parent="."]
+script = ExtResource("2")
+modelo_adoquin = ExtResource("8")
+
+[node name="FachadaAdobe" parent="Plaza" instance=ExtResource("6")]
+position = Vector3(-7.05, -0.36, -3.03)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.24, 1.09, 1)
+
+[node name="ArcoCampana" parent="Plaza" instance=ExtResource("7")]
+position = Vector3(6.82, -0.36, -3.98)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="LateralCeramica" parent="Plaza" instance=ExtResource("9")]
+position = Vector3(-6.82, -0.36, 0.98)
+
+[node name="LateralInstrumentos" parent="Plaza" instance=ExtResource("10")]
+position = Vector3(6.82, -0.36, 2.86)
+
+[node name="Casillas" type="Node3D" parent="."]
+
+[node name="Banca" type="Node3D" parent="."]
+
+[node name="Ficha" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_ficha")
+
+[node name="Fondo" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="PaisajeAndino" type="TextureRect" parent="Fondo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+
+[node name="Estado" type="Label" parent="Interfaz"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_right = 180.0
+offset_top = 13.0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_outline_color = Color(0.15, 0.12, 0.09, 1)
+theme_override_constants/outline_size = 4
+text = "Arrastra la ficha o haz clic para moverla"
+horizontal_alignment = 1
+mouse_filter = 2

@@ -1,6 +1,8 @@
-# Autobattler de danzas del Perú
+# Herederos
 
-Proyecto de un autobattler para PC inspirado en el modo estándar de Teamfight Tactics. El primer set se inspira en danzas folclóricas peruanas y usa personajes, habilidades y arenas de ficción. El nombre comercial queda por definir.
+Autobattler para PC inspirado en el modo estándar de Teamfight Tactics. **Herederos** es el nombre principal propuesto y **Herencias** es la alternativa. El nombre comercial queda por confirmar.
+
+El primer set, **Danzas del Perú**, se inspira en danzas folclóricas peruanas y usa personajes, habilidades y arenas de ficción. Los sets futuros podrán explorar otras culturas, otras expresiones del patrimonio peruano o temáticas distintas.
 
 ## Documentos
 

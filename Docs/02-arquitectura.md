@@ -1,5 +1,14 @@
 # Arquitectura técnica
 
+## Campos en el proyecto Godot 4
+
+- **Tablero común.** La lógica de casillas, banca, selección y movimiento reside en la escena de partida. Cada campo se carga como una escena de presentación independiente alrededor del tablero. El entorno puede aportar geometría y recursos visuales, y respeta las zonas de juego y el encuadre que necesita la interacción.
+- **Catálogo.** Cada campo tendrá un ID estable, nombre, miniatura, referencia a su escena y vía de obtención. El ID es independiente del set activo, lo que permite que la disponibilidad de un campo sobreviva a los cambios de set.
+- **Colección.** El perfil guarda los IDs adquiridos y el ID equipado. El selector comprueba que el campo esté disponible y pertenezca al jugador. Si el campo equipado falta o ya no está disponible, se carga la plaza inicial.
+- **Adquisición.** Para el prototipo se pueden probar posesión y selección con un perfil local. Si se habilitan cuentas y compras, el servidor validará las compras y los desbloqueos y mantendrá el registro de campos adquiridos. Las operaciones repetidas deben conservar una sola concesión por jugador y campo.
+
+La primera prueba consistirá en cargar la plaza y un segundo campo de prueba sobre el mismo tablero, previsualizarlos y cambiar entre los que estén disponibles. Después se validará la persistencia de la selección y se incorporarán las vías de adquisición.
+
 ## Proyecto Unreal
 
 Comenzaremos con un proyecto C++ de Unreal Engine 5. Fijaremos la versión del motor y el SDK de Windows cuando comprobemos el entorno. El primer proyecto puede tener un solo módulo de juego con carpetas por responsabilidad. Separaremos módulos cuando exista una necesidad concreta de compilación o reutilización.
@@ -27,7 +36,9 @@ La simulación usa coordenadas enteras y evita que el framerate, el reloj de la 
 - **Definición de unidad** con ID, coste, estadísticas, rasgos, habilidad y referencias de presentación.
 - **Instancia de unidad** con ID de instancia, ID de definición, dueño, ubicación y nivel de estrellas. La salud y el maná de combate viven en un estado temporal.
 - **Reserva compartida** con copias disponibles, ofertadas y adquiridas por definición. Las futuras mejoras por copias conservarán el número de copias base consumidas para devolverlas correctamente.
-- **Configuración de set** con versión, catálogo, tablas de tienda y curvas de ronda. Una partida fija su versión al iniciar.
+- **Configuración de set** con identificador estable, versión, catálogo, tablas de tienda y curvas de ronda. Una partida fija el set y su versión al iniciar.
+
+Las reglas comunes de tablero, tienda y combate usan las definiciones del set activo. Cada set define sus unidades, rasgos, arenas y audio. Cuando un set introduzca una mecánica propia que requiera código, la configuración del set indicará en qué partidas se activa.
 
 ## Red y distribución
 
